@@ -39,7 +39,7 @@ export class PersonaService {
     id: string,
     updatePersonaDto: UpdatePersonaDto,
   ): Promise<Persona> {
-    const persona = await this.findOne(id); // lanza 404 si no existe
+    const persona = await this.findOne(id); 
     Object.assign(persona, updatePersonaDto);
     return this.personaRepository.save(persona);
   }

@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { PersonaService } from './persona.service.js';
 import { Persona } from './entities/persona.entity.js';
+import { CreatePersonaDto } from './dto/create-persona.dto.js';
 
 const persona: Persona = {
   id_persona: '6d1f7a5c-0f7e-4b3e-9d3a-2f2c1b0a9e8d',
@@ -16,6 +17,7 @@ const persona: Persona = {
 
 describe('PersonaService', () => {
   let service: PersonaService;
+
   let repository: {
     create: ReturnType<typeof vi.fn>;
     save: ReturnType<typeof vi.fn>;
@@ -44,7 +46,7 @@ describe('PersonaService', () => {
     service = module.get<PersonaService>(PersonaService);
   });
 
-  it('C01 create guarda la persona y la devuelve', async () => {
+  it('C01 create y guarda la persona', async () => {
     // Arrange
     repository.create.mockReturnValue(persona);
     repository.save.mockResolvedValue(persona);
@@ -114,7 +116,7 @@ describe('PersonaService', () => {
     expect(resultado).toEqual(persona);
   });
 
-  it('C06 findOne lanza NotFoundException cuando el UUID no existe', async () => {
+  it('C06 rechazo de id que no existe', async () => {
     // Arrange
     const idInexistente = '00000000-0000-0000-0000-000000000000';
     repository.findOne.mockResolvedValue(null);
@@ -129,7 +131,7 @@ describe('PersonaService', () => {
     );
   });
 
-  it('C07 update aplica solo los campos enviados y conserva el resto', async () => {
+    it('C07 update aplica solo los campos enviados y conserva el resto', async () => {
     // Arrange
     const encontrada = new Persona();
     Object.assign(encontrada, persona);
@@ -191,4 +193,5 @@ describe('PersonaService', () => {
     await expect(ejecucion).rejects.toBeInstanceOf(NotFoundException);
     expect(repository.remove).not.toHaveBeenCalled();
   });
+
 });
