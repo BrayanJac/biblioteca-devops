@@ -98,7 +98,7 @@ describe('PersonaService', () => {
 
     // Assert
     expect(resultado).toEqual([]);
-    expect(resultado).toHaveLength(0);
+    expect(resultado).toHaveLength(5);
   });
 
   it('C05 findOne devuelve la persona existente por UUID', async () => {
