@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Pruebas Jest y cobertura de PersonaService
-        run: npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts
+        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts
 
       - name: Compilar backend NestJS
         run: npm run build
