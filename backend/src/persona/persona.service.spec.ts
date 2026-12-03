@@ -3,7 +3,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { PersonaService } from './persona.service.js';
 import { Persona } from './entities/persona.entity.js';
-import { CreatePersonaDto } from './dto/create-persona.dto.js';
 
 const persona: Persona = {
   id_persona: '6d1f7a5c-0f7e-4b3e-9d3a-2f2c1b0a9e8d',
