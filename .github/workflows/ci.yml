@@ -1,4 +1,4 @@
-name: CI Backend Persona
+name: CI Backend
 
 on:
   push:
@@ -30,11 +30,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Pruebas Jest y cobertura de PersonaService
-        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts --exclude='**/*.integration.spec.ts'
+      - name: Pruebas unitarias de Persona
+        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts src/persona/persona.controller.spec.ts src/persona/persona.service.spec.ts
 
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts --exclude='**/*.integration.spec.ts'
+      - name: Pruebas unitarias de Rol
+        run: npm test -- src/rol/rol.controller.spec.ts src/rol/rol.service.spec.ts
 
       - name: Compilar backend NestJS
         run: npm run build
@@ -83,5 +83,8 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar pruebas de integracion
+      - name: Ejecutar pruebas de integracion de Persona
         run: npx vitest run src/persona/persona.integration.spec.ts
+
+      - name: Ejecutar pruebas de integracion de Rol
+        run: npx vitest run src/rol/rol.integration.spec.ts
