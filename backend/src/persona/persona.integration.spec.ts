@@ -1,11 +1,4 @@
-import {
-  describe,
-  beforeAll,
-  beforeEach,
-  afterAll,
-  it,
-  expect,
-} from '@jest/globals';
+import { describe, beforeAll, beforeEach, afterAll, it, expect } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
