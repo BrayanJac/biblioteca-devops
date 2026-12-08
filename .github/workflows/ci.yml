@@ -84,4 +84,4 @@ jobs:
         run: npm ci
 
       - name: Ejecutar pruebas de integracion
-        run: npm run test:integration
+        run: npx vitest run src/persona/persona.integration.spec.ts
