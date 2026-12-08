@@ -98,7 +98,7 @@ describe('PersonaService', () => {
 
     // Assert
     expect(resultado).toEqual([]);
-    expect(resultado).toHaveLength(5);
+    expect(resultado).toHaveLength(0);
   });
 
   it('C05 findOne devuelve la persona existente por UUID', async () => {
@@ -130,7 +130,7 @@ describe('PersonaService', () => {
     );
   });
 
-    it('C07 update aplica solo los campos enviados y conserva el resto', async () => {
+  it('C07 update aplica solo los campos enviados y conserva el resto', async () => {
     // Arrange
     const encontrada = new Persona();
     Object.assign(encontrada, persona);
@@ -192,5 +192,4 @@ describe('PersonaService', () => {
     await expect(ejecucion).rejects.toBeInstanceOf(NotFoundException);
     expect(repository.remove).not.toHaveBeenCalled();
   });
-
 });
