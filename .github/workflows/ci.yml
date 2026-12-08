@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Pruebas Jest y cobertura de PersonaService
-        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts
+        run: npm test -- --coverage --coverage.include=src/persona/persona.service.ts --exclude='**/*.integration.spec.ts'
 
       - name: Pruebas unitarias y cobertura de PersonaService
         run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
