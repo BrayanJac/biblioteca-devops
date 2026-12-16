@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadRequestException,
   ConflictException,
   Injectable,
@@ -65,7 +65,7 @@ export class AuthService {
             where: { identificacion: dto.identificacion },
           })
         ) {
-          throw new ConflictException('Identificación ya registrada');
+          throw new ConflictException('IdentificaciÃ³n ya registrada');
         }
         if (
           await manager.findOne(Usuario, { where: { username: dto.username } })
@@ -120,7 +120,7 @@ export class AuthService {
       });
     } catch (error) {
       if ((error as { code?: string })?.code === '23505') {
-        throw new ConflictException('Identificación o usuario ya registrado');
+        throw new ConflictException('IdentificaciÃ³n o usuario ya registrado');
       }
       throw error;
     }
@@ -130,17 +130,17 @@ export class AuthService {
       verificado: false,
       correo_enviado: enviado,
       mensaje: enviado
-        ? 'Cuenta creada. Revisar Mailpit para obtener el código.'
-        : 'Cuenta creada, pero falló el correo. Utilizar /auth/reenviar.',
+        ? 'Cuenta creada. Revisar Mailpit para obtener el cÃ³digo.'
+        : 'Cuenta creada, pero fallÃ³ el correo. Utilizar /auth/reenviar.',
     };
   }
 
   async reenviar(username: string) {
     const usuario = await this.usuarios.findOneBy({ username });
-    // Evita revelar si existe o está verificado. La limitación de reenvíos se hace en el controlador.
+    // Evita revelar si existe o estÃ¡ verificado. La limitaciÃ³n de reenvÃ­os se hace en el controlador.
     if (!usuario || usuario.correo_verificado) {
       return {
-        mensaje: 'Si la cuenta está pendiente, se procesará el reenvío.',
+        mensaje: 'Si la cuenta estÃ¡ pendiente, se procesarÃ¡ el reenvÃ­o.',
       };
     }
     const codigo = this.codigo.generar();
@@ -163,7 +163,7 @@ export class AuthService {
       return persona?.correo;
     });
     if (datos) await this.enviar(datos, codigo);
-    return { mensaje: 'Si la cuenta está pendiente, se procesará el reenvío.' };
+    return { mensaje: 'Si la cuenta estÃ¡ pendiente, se procesarÃ¡ el reenvÃ­o.' };
   }
 
   async verificar(dto: VerificarDto) {
@@ -188,7 +188,7 @@ export class AuthService {
       )
         return false;
       if (!this.codigo.coincide(dto.codigo, verificacion.codigo_hash)) {
-        // No lanzar dentro de la transacción: eso desharía el incremento de intentos.
+        // No lanzar dentro de la transacciÃ³n: eso desharÃ­a el incremento de intentos.
         verificacion.intentos += 1;
         await manager.save(verificacion);
         return false;
@@ -200,24 +200,23 @@ export class AuthService {
       return true;
     });
     if (!resultado)
-      throw new BadRequestException('Código inválido, usado o caducado');
-    return { mensaje: 'Correo verificado; ya puede iniciar sesión' };
+      throw new BadRequestException('CÃ³digo invÃ¡lido, usado o caducado');
+    return { mensaje: 'Correo verificado; ya puede iniciar sesiÃ³n' };
   }
 
   async login(dto: LoginDto) {
     const usuario = await this.usuarios.findOneBy({ username: dto.username });
     if (
-      !usuario ||
-      !usuario.estado ||
+      !usuario?.estado ||
       !(await compare(dto.password, usuario.password_hash))
     ) {
       throw new UnauthorizedException(
-        'Inicio de sesión pendiente de implementar',
+        'Inicio de sesiÃ³n pendiente de implementar',
       );
     }
     if (!usuario.correo_verificado) {
       throw new UnauthorizedException(
-        'Primero verifique su correo electrónico',
+        'Primero verifique su correo electrÃ³nico',
       );
     }
     const access_token = await this.jwt.signAsync({
@@ -228,10 +227,11 @@ export class AuthService {
   }
 
   async listarUsuarios() {
-    // No devolver nunca password_hash ni códigos de verificación.
-    return this.db.query(`SELECT u.id_usuario, u.username, u.correo_verificado,
+    // No devolver nunca password_hash ni cÃ³digos de verificaciÃ³n.
+    return await this.db.query(`SELECT u.id_usuario, u.username, u.correo_verificado,
       p.nombres, p.apellidos
       FROM usuario u JOIN persona p ON p.id_persona = u.id_persona
       ORDER BY u.fecha_creacion DESC`);
   }
 }
+

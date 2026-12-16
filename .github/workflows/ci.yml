@@ -142,7 +142,7 @@ jobs:
           psql -h 127.0.0.1 -p 5434 -U biblioteca -d biblioteca_test -v ON_ERROR_STOP=1 -f ../database/02_auth.sql
 
       - name: Unitarias del generador de códigos
-        run: npx vitest run src/auth/codigo.service.spec.ts
+        run: npx --no-install vitest run src/auth/codigo.service.spec.ts
 
       - name: Integración real y HTTP (Supertest)
-        run: npx vitest run --config ./vitest.config.e2e.ts test/auth.e2e-spec.ts
+        run: npx --no-install vitest run --config ./vitest.config.e2e.ts test/auth.e2e-spec.ts

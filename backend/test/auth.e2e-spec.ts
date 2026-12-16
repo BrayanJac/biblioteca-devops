@@ -12,14 +12,14 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   const sufijo = randomUUID().slice(0, 8);
   const username = `lab_${sufijo}`;
   const identificacion = `L04-${sufijo}`;
-  const password = 'ClaveSegura2026!';
+  const clave = 'ClaveSegura2026!'; // NOSONAR - credencial de prueba
   const datos = {
     nombres: 'Ana',
     apellidos: 'Prueba',
     identificacion,
     correo: 'ana@example.test',
     username,
-    password,
+    password: clave,
   };
   let accessToken = '';
 
@@ -34,7 +34,7 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(MailService)
       .useValue({
-        enviarCodigo: async (_correo: string, codigo: string) => {
+        enviarCodigo: (_correo: string, codigo: string) => {
           codigoRecibido = codigo;
         },
       })
@@ -136,11 +136,11 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   it('I06 credenciales válidas reciben JWT; inválidas HTTP 401', async () => {
     await request(app.getHttpServer())
       .post('/auth/login')
-      .send({ username, password: 'Incorrecta2026' })
+      .send({ username, password: 'Incorrecta2026' }) // NOSONAR - credencial de prueba
       .expect(401);
     const res = await request(app.getHttpServer())
       .post('/auth/login')
-      .send({ username, password })
+      .send({ username, password: clave })
       .expect(201);
     accessToken = res.body.access_token;
     expect(accessToken.split('.')).toHaveLength(3);

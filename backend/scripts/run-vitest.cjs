@@ -1,4 +1,5 @@
 ﻿const { spawnSync } = require('node:child_process');
+const path = require('node:path');
 
 const args = process.argv.slice(2);
 const filtered = [];
@@ -22,8 +23,9 @@ for (const element of args) {
   filtered.push(arg);
 }
 
-const result = spawnSync('npx', ['vitest', 'run', ...filtered], {
+const vitestBin = path.resolve(__dirname, '..', 'node_modules', 'vitest', 'vitest.mjs');
+const result = spawnSync(process.execPath, [vitestBin, 'run', ...filtered], {
   stdio: 'inherit',
-  shell: process.platform === 'win32',
+  shell: false,
 });
 process.exit(result.status ?? 1);

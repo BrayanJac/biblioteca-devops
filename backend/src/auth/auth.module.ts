@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { Usuario } from './entities/usuario.entity.js';
@@ -12,7 +12,6 @@ import { JwtStrategy } from './jwt.strategy.js';
 import { CodigoService } from './codigo.service.js';
 import { MailService } from './mail.service.js';
 import { RolesGuard } from './roles.guard.js';
-import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 
