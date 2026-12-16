@@ -3,3 +3,8 @@ node_modules/
 dist/
 
 coverage/
+lab04-kit/
+
+*.lab04.bak
+
+backend/coverage/
