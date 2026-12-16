@@ -112,7 +112,7 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   it('I04 login bloqueado si correo no está verificado', async () => {
     await request(app.getHttpServer())
       .post('/auth/login')
-      .send({ username, password })
+      .send({ username, password: clave }) // NOSONAR - credencial de prueba
       .expect(401);
   });
 
